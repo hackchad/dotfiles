@@ -21,7 +21,7 @@
         "title": "red"     // Title color
     },
     "key": {
-        "width": 12,       // Aligns keys to this width
+        "width": 10,       // Aligns keys to this width
         "type": "string"   // See below
     },
     "bar": {
@@ -52,9 +52,14 @@
         "format": "{version}"
     },
     "kernel",
-    "packages",
+    {
+        "type": "packages",
+        "key": "Pkg",
+        "format": "{pacman}"
+    },
     {
         "type": "terminal",
+        "key": "Term",
         "format": "{process-name}"
     },
     {
@@ -72,15 +77,22 @@
     },
     {
         "type": "cpu",
-        "format": "{name} ({cores-physical}C/{cores-logical}T) @ {freq-max}"
+        "format": "{name}"
     },
     {
         "type": "gpu",
-        "format": "{name}"
+        "format": "{name:18}"
     },
-    "memory",
+    {
+        "type": "memory",
+        "format": "{used}/{total}({percentage})"
+    },
     "swap",
-    "disk",
+    {
+        "type": "disk",
+        "key": "Disk",
+        "format": "{size-used}/{size-total}({size-percentage})"
+    },
     "break"
   ]
 }
