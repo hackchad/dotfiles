@@ -8,8 +8,15 @@ ratio = [1, 4, 3]
 swayimg = [
     { run = 'swayimg "$@"', desc = "swayimg", block = true, for = "unix" },
 ]
+zathura = [
+    { run = "zathura %s", orphan = true, desc = "Zathura" },
+]
 
 [open]
 prepend_rules = [
     { mime = "image/*", use = "swayimg" },
+    { url = "*.pdf", use = "zathura" },
+    { url = "*.epub", use = "zathura" },
+    { url = "*.xps", use = "zathura" },
+    { url = "*.oxps", use = "zathura" },
 ]

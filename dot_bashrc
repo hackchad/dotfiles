@@ -77,9 +77,6 @@ export PS4='+ ${LINENO}: '
 
 export GPG_TTY=$(tty) # TUI pinentry, need be set for each pts
 
-alias ls='ls --color=auto'
-alias ll='ls -lh'
-alias grep='grep --color=auto'
 #PS1='[\u@\h \W]\$ '
 PS1='\[\e[32m\]\u@\h\[\e[0m\]:\[\e[34m\]\w\[\e[0m\]\$ '
 #PS1='\[\e[42m\]\u@\h\[\e[0m\]:\[\e[31m\]\w\[\e[0m\]\$ '

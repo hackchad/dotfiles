@@ -60,11 +60,11 @@ set scrolloff=5
 set sidescrolloff=8
 set showmatch
 
-call plug#begin(expand('$XDG_DATA_HOME/vim/plugged'))
-Plug 'tpope/vim-surround'
-Plug 'jiangmiao/auto-pairs'
-Plug 'joshdick/onedark.vim'
-call plug#end()
+" call plug#begin(expand('$XDG_DATA_HOME/vim/plugged'))
+" Plug 'tpope/vim-surround'
+" Plug 'jiangmiao/auto-pairs'
+" Plug 'joshdick/onedark.vim'
+" call plug#end()
 
-colorscheme onedark
+" colorscheme onedark
 set background=dark

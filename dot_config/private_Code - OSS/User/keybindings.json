@@ -1,0 +1,387 @@
+// keybindings.json
+// @author nate zhou
+// @since 2023,2024,2025,2026
+
+[
+	// # vim extension
+	// ## toggle vim extension
+    {
+        "key": "ctrl+alt+`",
+        "command": "toggleVim"
+    },
+
+    	// ## disable rarely used key bindings for conflicting
+    {
+        "key": "ctrl+w",
+        "command": "-extension.vim_ctrl+w",
+        "when": "editorTextFocus && vim.active && vim.use<C-w> && !inDebugRepl"
+    },
+    {
+        "key": "ctrl+shift+w",
+        "command": "-workbench.action.closeWindow"
+    },
+
+    {
+        "key": "ctrl+b b",
+        "command": "-extension.vim_ctrl+b",
+        "when": "editorTextFocus && vim.active && vim.use<C-b> && !inDebugRepl && vim.mode != 'Insert'"
+    },
+    {
+        "key": "ctrl+n",
+        "command": "-workbench.action.files.newUntitledFile"
+    },
+
+    	// # terminal
+    	// ## toggle terminal
+    {
+        "key": "ctrl+enter",
+        "command": "workbench.action.terminal.toggleTerminal",
+        "when": "terminal.active"
+    },
+    	// ## new terminal session
+    {
+        "key": "ctrl+shift+enter",
+        "command": "workbench.action.terminal.new",
+        "when": "terminalProcessSupported || terminalWebExtensionContributedProfile"
+    },
+
+    	// ## kill current terminal session when focused on terminal
+    {
+        "key": "ctrl+q",
+        "command": "workbench.action.terminal.kill",
+        "when": "terminalFindFocused && terminalHasBeenCreated || terminalFindFocused && terminalProcessSupported || terminalFocus && terminalHasBeenCreated || terminalFocus && terminalProcessSupported"
+    },
+        // ## terminal scrolling
+    {
+        "key": "ctrl+shift+j",
+        "command": "workbench.action.terminal.scrollDownPage",
+        "when": "terminalFocusInAny && terminalHasBeenCreated && !terminalAltBufferActive || terminalFocusInAny && terminalProcessSupported && !terminalAltBufferActive"
+    },
+    {
+        "key": "ctrl+shift+k",
+        "command": "workbench.action.terminal.scrollUpPage",
+        "when": "terminalFocusInAny && terminalHasBeenCreated && !terminalAltBufferActive || terminalFocusInAny && terminalProcessSupported && !terminalAltBufferActive"
+    },
+        // ## resize terminal
+    {
+        "key": "ctrl+shift+l",
+        "command": "workbench.action.terminal.resizePaneUp"
+    },
+    {
+        "key": "ctrl+shift+h",
+        "command": "workbench.action.terminal.resizePaneDown"
+    },
+
+    	// ## focus previous terminal session
+    {
+        "key": "ctrl+shift+;",
+        "command": "workbench.action.terminal.focusPrevious",
+        "when": "terminalFocus && terminalHasBeenCreated && !terminalEditorFocus || terminalFocus && terminalProcessSupported && !terminalEditorFocus"
+    },
+
+    	// ## focus next terminal session
+    {
+        "key": "ctrl+shift+'",
+        "command": "workbench.action.terminal.focusNext",
+        "when": "terminalFocus && terminalHasBeenCreated && !terminalEditorFocus || terminalFocus && terminalProcessSupported && !terminalEditorFocus"
+    },
+    	// ## move focus from terminal to editor
+    {
+        "key": "ctrl+k",
+        "command": "workbench.action.focusActiveEditorGroup",
+        "when": "terminalFocus"
+    },
+
+
+    	// # split editor && workbenchs
+	    // an editor group is like a tabed window in i3wm, it has tabs, and can be tilled with other editor groups
+
+	    // ## vertical split
+    {
+        "key": "ctrl+w v",
+        "command": "workbench.action.newGroupRight"
+    },
+        // ## horizontal split
+    {
+        "key": "ctrl+w s",
+        "command": "workbench.action.newGroupBelow"
+    },
+        // ## close a split
+    {
+        "key": "ctrl+w q",
+        "command": "workbench.action.closeEditorsAndGroup"
+    },
+    {
+        "key": "ctrl+w q",
+        "command": "workbench.action.closeActiveEditor"
+    },
+    {
+        "key": "ctrl+w q",
+        "command": "workbench.action.closeGroup",
+        "when": "activeEditorGroupEmpty && multipleEditorGroups"
+    },
+        // ## unbind default
+    {
+        "key": "ctrl+q",
+        "command": "-workbench.action.quit"
+    },
+    {
+        "key": "ctrl+w",
+        "command": "-workbench.action.closeActiveEditor"
+    },
+
+
+    	// ## move focus to a split of editor group, when not focusing on terminal
+	// ## could use default `ctrl + 1/2/3/4` as well
+    {
+        "key": "ctrl+h",
+        "command": "workbench.action.focusLeftGroup",
+        "when": "!terminalFocus && vim.mode !='Insert'"
+    },
+    {
+        "key": "ctrl+j",
+        "command": "workbench.action.focusBelowGroup",
+        "when": "!terminalFocus && vim.mode !='Insert'"
+    },
+    {
+        "key": "ctrl+k",
+        "command": "workbench.action.focusAboveGroup",
+        "when": "!terminalFocus && vim.mode !='Insert'"
+    },
+    {
+        "key": "ctrl+l",
+        "command": "workbench.action.focusRightGroup",
+        "when": "!terminalFocus && vim.mode !='Insert'"
+    },
+
+	// ## move editor group's position with `ctrl+k` `h/j/k/l`
+	// m for Move
+    {
+        "key": "ctrl+w h",
+        "command": "workbench.action.moveActiveEditorGroupLeft"
+    },
+    {
+        "key": "ctrl+w j",
+        "command": "workbench.action.moveActiveEditorGroupDown"
+    },
+    {
+        "key": "ctrl+w k",
+        "command": "workbench.action.moveActiveEditorGroupUp"
+    },
+    {
+        "key": "ctrl+w l",
+        "command": "workbench.action.moveActiveEditorGroupRight"
+    },
+
+
+    	// ## move an editor to another editor group split
+	// ### to next group
+    {
+        "key": "ctrl+w n",
+        "command": "workbench.action.moveEditorToNextGroup"
+    },
+    	// ### to previous group
+    {
+        "key": "ctrl+w p",
+        "command": "workbench.action.moveEditorToPreviousGroup"
+    },
+
+    {
+        "key": "ctrl+b k",
+        "command": "workbench.action.quickOpenPreviousRecentlyUsedEditorInGroup",
+        "when": "!activeEditorGroupEmpty"
+    },
+    {
+        "key": "ctrl+b k",
+        "command": "workbench.action.quickOpenNavigateNextInEditorPicker",
+        "when": "inEditorsPicker && inQuickOpen"
+    },
+    {
+        "key": "ctrl+b j",
+        "command": "workbench.action.quickOpenLeastRecentlyUsedEditorInGroup",
+        "when": "!activeEditorGroupEmpty"
+    },
+    {
+        "key": "ctrl+b j",
+        "command": "workbench.action.quickOpenNavigatePreviousInEditorPicker",
+        "when": "inEditorsPicker && inQuickOpen"
+    },
+
+    // resize splits
+    {
+        "key": "ctrl+w y",
+        "command": "workbench.action.decreaseViewWidth",
+    },
+    {
+        "key": "ctrl+w u",
+        "command": "workbench.action.increaseViewHeight"
+    },
+    {
+        "key": "ctrl+w i",
+        "command": "workbench.action.decreaseViewHeight"
+    },
+    {
+        "key": "ctrl+w o",
+        "command": "workbench.action.increaseViewWidth",
+    },
+
+
+    	// #UI
+    {
+        "key": "ctrl+shift+i",
+        "command": "workbench.action.zoomIn"
+    },
+    {
+        "key": "ctrl+shift+o",
+        "command": "workbench.action.zoomOut"
+    },
+	// focus on side bar
+    {
+        "key": "ctrl+b b",
+        "command": "workbench.action.toggleSidebarVisibility"
+    },
+    {
+        "key": "ctrl+b e",
+        "command": "workbench.view.explorer",
+        "when": "viewContainer.workbench.view.explorer.enabled"
+    },
+
+    	// open && focuse console: PROBLEMS
+    {
+        "key": "ctrl+b p",
+        "command": "workbench.panel.markers.view.focus"
+    },
+    	// open && focus console: OUTPUT
+    {
+        "key": "ctrl+b o",
+        "command": "workbench.panel.output.focus"
+    },
+    	// open && focus console: DEBUG CONSOLE
+    {
+        "key": "ctrl+b d",
+        "command": "workbench.panel.repl.view.focus"
+    },
+
+	// # coding
+	// ## code Fix
+    {
+        "key": "ctrl+b f",
+        "command": "editor.action.quickFix",
+        "when": "editorHasCodeActionsProvider && textInputFocus && !editorReadonly"
+    },
+    	// ## code Hover
+    {
+        "key": "ctrl+b h",
+        "command": "editor.action.showHover",
+        "when": "editorTextFocus"
+    },
+    	// ## code floating Definition
+    {
+        "key": "ctrl+b d",
+        "command": "editor.action.revealDefinition",
+        "when": "editorHasDefinitionProvider && editorTextFocus && !isInEmbeddedEditor"
+    },
+    	// ## code open Reference file
+    {
+        "key": "ctrl+b r",
+        "command": "editor.action.goToReferences",
+        "when": "editorHasReferenceProvider && editorTextFocus && !inReferenceSearchEditor && !isInEmbeddedEditor"
+    },
+    {
+        "key": "ctrl+Shift+l",
+        "command": "editor.action.formatDocument",
+        "when": "editorTextFocus && !editorReadonly"
+    },
+
+
+    // # select Quick Open / Command Palette suggestion
+    {
+        "key": "ctrl+n",
+        "command": "workbench.action.quickOpenSelectNext",
+        "when": "inQuickOpen"
+    },
+    {
+        "key": "ctrl+p",
+        "command": "workbench.action.quickOpenSelectPrevious",
+        "when": "inQuickOpen"
+    },
+	// # select code suggestion
+    {
+        "key": "ctrl+n",
+        "command": "selectNextSuggestion",
+        "when": "suggestWidgetMultipleSuggestions && suggestWidgetVisible && textInputFocus"
+      },
+        {
+        "key": "ctrl+p",
+        "command": "selectPrevSuggestion",
+        "when": "suggestWidgetMultipleSuggestions && suggestWidgetVisible && textInputFocus"
+    },
+	// # select code action (for fix)
+    {
+        "key": "ctrl+n",
+        "command": "selectNextCodeAction",
+        "when": "codeActionMenuVisible"
+    },
+    {
+        "key": "ctrl+p",
+        "command": "selectPrevCodeAction",
+        "when": "codeActionMenuVisible"
+    },
+
+    // # RUN and Debug
+    {
+        "key": "ctrl+b r",
+        "command": "workbench.action.debug.start",
+        "when": "debuggersAvailable && debugState == 'inactive'"
+    },
+
+    // # sidebar EXPLORER file management
+        // ## delete file
+    {
+        "key": "shift+d",
+        "command": "deleteFile",
+        "when": "filesExplorerFocus && foldersViewVisible && !explorerResourceReadonly && !inputFocus"
+    },
+        // ## create new file
+    {
+        "key": "o",
+        "command": "explorer.newFile",
+        "when": "filesExplorerFocus && foldersViewVisible && !explorerResourceReadonly && !inputFocus"
+    },
+        // ## make directory
+    {
+        "key": "shift+O",
+        "command": "explorer.newFolder",
+        "when": "filesExplorerFocus && foldersViewVisible && !explorerResourceReadonly && !inputFocus"
+    },
+        // ## rename file
+    {
+        "key": "r",
+        "command": "renameFile",
+        "when": "filesExplorerFocus && foldersViewVisible && !explorerResourceIsRoot && !explorerResourceReadonly && !inputFocus"
+    },
+    // # fold
+    {
+        "key": "z f",
+        "command": "editor.toggleFold",
+        "when": "editorTextFocus && foldingEnabled && vim.active && !inDebugRepl && vim.mode != 'Insert'"
+    },
+    {
+        "key": "z o",
+        "command": "editor.unfoldAll",
+        "when": "editorTextFocus && foldingEnabled && vim.active && !inDebugRepl && vim.mode != 'Insert'"
+    },
+    // # activity bar
+    {
+        "key": "ctrl+shift+b",
+        "command": "workbench.action.toggleActivityBarVisibility"
+    },
+    {
+        "key": "ctrl+.",
+        "command": "workbench.action.openGlobalKeybindings"
+    },
+    {
+        "key": "ctrl+shift+n",
+        "command": "-workbench.action.newWindow"
+    }
+]
