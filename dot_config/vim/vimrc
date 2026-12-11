@@ -50,11 +50,10 @@ set hlsearch
 set incsearch
 
 let mapleader = " "
-
 noremap <leader><CR> :nohlsearch<CR>
 
-set undofile
-set undodir=~/.local/state/vim/undo//
+" set undofile
+" set undodir=~/.local/state/vim/undo//
 
 set scrolloff=5
 set sidescrolloff=8
@@ -67,4 +66,3 @@ set showmatch
 " call plug#end()
 
 " colorscheme onedark
-set background=dark
