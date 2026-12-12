@@ -3,6 +3,7 @@ linux
 base
 base-devel
 linux-firmware
+
 vim
 networkmanager
 sudo
@@ -10,8 +11,6 @@ sudo
 intel-ucode
 amd-ucode
 
-man-db
-man-pages
 bash-completion
 
 dash
@@ -22,18 +21,13 @@ openssh
 
 nodejs
 
-cronie
-fzf
 git
-lf
-rsync
-stow
-tree
-unzip
-zip
-sysstat
 
-dosftools
+fzf
+cronie
+
+tree
+sysstat
 
 archlinuxcn-keyring
 
@@ -43,7 +37,7 @@ paru
 # file system
 btrfs-progs // manage btrfs file system
 e2fsprogs // ext4
-
+dosftools
 
 # bootloader
 grub
@@ -125,13 +119,14 @@ inotify-tools
 tlp 1.10.2-1
 
 # vim
-vim 9.2.1178-1
-vim-plug 0.14.0-1
-vim-wayland-clipboard-git r38.f1f964a-1
+vim
+vim-plug
+vim-wayland-clipboard-git
 
 # terminal
-yazi 26.9.1-2
-foot 1.28.0-2
+yazi
+foot
+lf
 
 ## optional: extend yazi
 ffmpeg
@@ -145,43 +140,47 @@ imv
 unrar
 mediainfo
 
-
 # pdf
-zathura 2026.10.23-2
-zathura-pdf-mupdf 2026.07.18-6
+zathura
+zathura-pdf-mupdf
 
 # xwayland
-xwayland-satellite 0.8.3-1
+xwayland-satellite
 
 # extract
-7zip 26.06-1
+7zip
+unzip
+zip
 
 # config manage
-chezmoi 2.74.0-1
+chezmoi
+stow
 
 # notification
-dunst 1.13.2-3
+dunst
 
 ## input
-fcitx5 5.1.23-1
-fcitx5-configtool 5.1.16-3
-fcitx5-gtk 5.1.7-1
-fcitx5-qt 5.1.16-2
-fcitx5-rime 5.1.16-1
+fcitx5
+fcitx5-configtool
+fcitx5-gtk
+fcitx5-qt
+fcitx5-rime
 
 # proxy
-flclash 0.9.2-2
+flclash
 
 # system info 
-htop 3.5.3-1
+htop
 btop
 
 # pacman contrib
-shorin-contrib-git r97.bae65b8-1
+pacman-contrib
+## aur
+shorin-contrib-git
 
 # wm
-niri 26.04-1
-hyprland 0.57.1-1
+niri
+hyprland
 waybar
 waylock
 wmenu
@@ -195,10 +194,10 @@ qt5ct
 qt6ct
 
 ## sway相关
-sway 1:1.12-4
-swaybg 1.2.2-1
-swayidle 1.9.1-1
-swaylock 1.8.6-1
+sway
+swaybg
+swayidle
+swaylock
 
 
 # wayland
@@ -234,12 +233,12 @@ samba
 rsync
 
 # music
-mpc 0.35-2
-mpd 0.24.18-1
-ncmpcpp 0.10.1-9
+mpc
+mpd
+ncmpcpp
 
 # video
-mpv 1:0.41.0-7
+mpv
 
 # mutt
 neomutt
@@ -255,10 +254,10 @@ qutebrowser
 python-adblock
 
 ## firefox
-firefox 159.0.1-1
-firefox-dark-reader 4.9.130-1
-firefox-tridactyl 1.25.0-1
-firefox-ublock-origin 1.75.2-1
+firefox
+firefox-dark-reader
+firefox-tridactyl
+firefox-ublock-origin
 
 # latex
 texlive-basic
@@ -268,6 +267,8 @@ texlive-basic
 mariadb
 
 # help
+man-db
+man-pages
 tldr
 
 # optional
