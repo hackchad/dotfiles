@@ -1,7 +1,10 @@
 " vim:ft=vim
 " .config/vim/vimrc
 
+source ${HOME}/.config/vim/autocmd.vim
 source ${HOME}/.config/vim/bindings.vim
+source ${HOME}/.config/vim/commands.vim
+source ${HOME}/.config/vim/functions.vim
 
 set viminfofile=~/.config/vim/viminfo
 
@@ -51,20 +54,17 @@ set splitright
 set hlsearch
 set incsearch
 
-let mapleader = " "
 noremap <leader><CR> :nohlsearch<CR>
-
-" set undofile
-" set undodir=~/.local/state/vim/undo//
 
 set scrolloff=5
 set sidescrolloff=8
 set showmatch
 
-" call plug#begin(expand('$XDG_DATA_HOME/vim/plugged'))
-" Plug 'tpope/vim-surround'
-" Plug 'jiangmiao/auto-pairs'
-" Plug 'joshdick/onedark.vim'
-" call plug#end()
+set runtimepath^=~/.local/share/vim
 
-" colorscheme onedark
+call plug#begin('~/.local/share/vim/plugged')
+Plug 'tpope/vim-surround'
+Plug 'jiangmiao/auto-pairs'
+" Plug 'joshdick/onedark.vim'
+call plug#end()
+
