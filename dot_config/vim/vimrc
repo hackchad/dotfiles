@@ -1,6 +1,8 @@
 " vim:ft=vim
 " .config/vim/vimrc
 
+source ${HOME}/.config/vim/bindings.vim
+
 set viminfofile=~/.config/vim/viminfo
 
 set encoding=utf-8
