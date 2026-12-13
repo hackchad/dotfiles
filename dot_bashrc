@@ -76,9 +76,3 @@ prompt
 export PS4='+ ${LINENO}: '
 
 export GPG_TTY=$(tty) # TUI pinentry, need be set for each pts
-
-#PS1='[\u@\h \W]\$ '
-PS1='\[\e[32m\]\u@\h\[\e[0m\]:\[\e[34m\]\w\[\e[0m\]\$ '
-#PS1='\[\e[42m\]\u@\h\[\e[0m\]:\[\e[31m\]\w\[\e[0m\]\$ '
-
-export VIMINIT='let $MYVIMRC=expand($XDG_CONFIG_HOME . "/vim/vimrc") | if filereadable($MYVIMRC) | source $MYVIMRC | else | source ~/.config/vim/vimrc | endif'
