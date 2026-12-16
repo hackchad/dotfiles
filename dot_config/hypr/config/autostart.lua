@@ -11,7 +11,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("pgrep 'dunst' || dunst")
     hl.exec_cmd("pgrep 'wob' || ${HOME}/.local/bin/wobd")
     hl.exec_cmd("fcitx5 -d --verbose '*=0'")
-    hl.exec_cmd("waybar")
+    hl.exec_cmd("waybar -c ${HOME}/.config/waybar/hyprland.jsonc")
 end)
 
 hl.on("config.reloaded", function()
