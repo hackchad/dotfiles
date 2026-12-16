@@ -2,7 +2,7 @@
     "height": 20,
     "spacing": 0,
     "layer": "top",
-//    "modules-left": ["niri/workspaces", "niri/mode"],
+    "modules-left": ["niri/workspaces", "niri/window"],
 //    "modules-center": ["niri/window"],
     "modules-right": ["custom/damblocks"],
     "custom/damblocks": {
@@ -10,5 +10,8 @@
         "format": "{}",
 //        "interval": 5,
         "tooltip": false
+    },
+    "niri/window": {
+        "max-length": 30
     }
 }

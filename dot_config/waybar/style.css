@@ -39,11 +39,11 @@ tooltip label {
     color: #000000;
 }
 
-#mode, #clock, #battery {
+#mode, #clock, #battery, #window {
     padding: 0 10px;
 }
 
-#mode {
+#mode, #window {
     background: #427b58;
     color: #eeeeee;
 }
