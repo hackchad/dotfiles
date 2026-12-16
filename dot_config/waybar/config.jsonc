@@ -13,5 +13,6 @@
     },
     "niri/window": {
         "max-length": 30
-    }
+    },
+    "reload_style_on_change": true
 }
