@@ -40,18 +40,16 @@ tooltip label {
     color: #000000;
 }
 
-#mode, #clock, #battery, #window {
+#window {
     padding: 0 10px;
 }
 
-#mode, #window {
+#window {
     background: #427b58;
     color: #eeeeee;
 }
 
-@keyframes blink {
-    to {
-        background-color: #ffffff;
-        color: black;
-    }
+window#waybar.empty #window {
+    background: transparent;
+    padding: 0;
 }
