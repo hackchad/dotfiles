@@ -21,7 +21,7 @@ seat seat0 {
 # class                 border   backgr   text     indicator child_border
 client.focused          $color14 $color14 $colorbg $colorbg  $color14
 client.focused_inactive $colorbg $colorbg $colorbg $colorbg  $colorbg
-client.unfocused        $colorbg $colorbg $colorbg $colorbg  $colorbg 
+client.unfocused        $colorbg $colorbg $colorbg $colorbg  $colorbg
 client.urgent           $colorfg $colorfg $colorfg $colorfg  $colorbg
 client.placeholder      $colorbg $colorbg $colorfg $colorbg  $colorbg
 

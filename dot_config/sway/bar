@@ -4,7 +4,7 @@ bar {
     status_command damblocks
     position top
     height 24
-    font Source Code Pro medium 16
+    font Source Code Pro, Symbols Nerd Fonts, Symbols Nerd Fonts Mono medium 16
     tray_output none
     tray_padding 4
     status_edge_padding 4
